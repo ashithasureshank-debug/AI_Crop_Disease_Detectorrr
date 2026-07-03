@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Crop Disease Detector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌱 AI-Powered Crop Disease Detection</h1>
+        <p>
+          Upload an image of a plant leaf to detect diseases using deep learning
+        </p>
+      </header>
+
+      <main>
+        <div class="upload-section">
+          <form method="POST" action="/predict" enctype="multipart/form-data">
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-icon">📁</div>
+              <p>Drag & drop your image here or click to browse</p>
+              <input
+                type="file"
+                id="fileInput"
+                name="file"
+                accept="image/*"
+                required
+              />
+              <button type="button" id="browseBtn">Browse Files</button>
+            </div>
+
+            <div class="file-info" id="fileInfo" style="display: none">
+              <span id="fileName"></span>
+              <button type="button" id="removeFile">×</button>
+            </div>
+
+            <button type="submit" class="predict-btn">Detect Disease</button>
+          </form>
+
+          {% with messages = get_flashed_messages() %} {% if messages %}
+          <div class="flash-messages">
+            {% for message in messages %}
+            <div class="flash-error">{{ message }}</div>
+            {% endfor %}
+          </div>
+          {% endif %} {% endwith %}
+        </div>
+
+        <div class="instructions">
+          <h2>How It Works</h2>
+          <ol>
+            <li>Upload a clear image of a plant leaf</li>
+            <li>Our AI model analyzes the image</li>
+            <li>Get instant diagnosis with treatment suggestions</li>
+          </ol>
+
+          <h2>Supported Plants</h2>
+          <ul>
+            <li>Tomato</li>
+            <li>Potato</li>
+            <li>Pepper</li>
+            <li>And more...</li>
+          </ul>
+        </div>
+      </main>
+
+      <footer>
+        <p>AI Crop Disease Detector &copy; 2023 | Powered by Deep Learning</p>
+      </footer>
+    </div>
+
+    <script>
+      const uploadArea = document.getElementById("uploadArea");
+      const fileInput = document.getElementById("fileInput");
+      const browseBtn = document.getElementById("browseBtn");
+      const fileInfo = document.getElementById("fileInfo");
+      const fileName = document.getElementById("fileName");
+      const removeFile = document.getElementById("removeFile");
+
+      // Trigger file input when browse button is clicked
+      browseBtn.addEventListener("click", () => {
+        fileInput.click();
+      });
+
+      // Handle file selection
+      fileInput.addEventListener("change", function () {
+        if (this.files.length > 0) {
+          fileName.textContent = this.files[0].name;
+          fileInfo.style.display = "flex";
+          uploadArea.classList.add("uploaded");
+        }
+      });
+
+      // Remove selected file
+      removeFile.addEventListener("click", () => {
+        fileInput.value = "";
+        fileInfo.style.display = "none";
+        uploadArea.classList.remove("uploaded");
+      });
+
+      // Drag and drop functionality
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.classList.add("drag-over");
+      });
+
+      uploadArea.addEventListener("dragleave", () => {
+        uploadArea.classList.remove("drag-over");
+      });
+
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove("drag-over");
+
+        if (e.dataTransfer.files.length) {
+          fileInput.files = e.dataTransfer.files;
+          fileName.textContent = e.dataTransfer.files[0].name;
+          fileInfo.style.display = "flex";
+          uploadArea.classList.add("uploaded");
+        }
+      });
+    </script>
+  </body>
+</html>

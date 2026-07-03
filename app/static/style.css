@@ -1,0 +1,338 @@
+/* Global Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Header Styles */
+header {
+  text-align: center;
+  margin-bottom: 30px;
+  padding: 20px 0;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  color: #2c6e49;
+  margin-bottom: 10px;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+/* Main Content */
+main {
+  margin-bottom: 30px;
+}
+
+/* Upload Section */
+.upload-section {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  margin-bottom: 30px;
+}
+
+.upload-area {
+  border: 3px dashed #4c956c;
+  border-radius: 10px;
+  padding: 40px 20px;
+  text-align: center;
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+  background-color: rgba(76, 149, 108, 0.05);
+  border-color: #2c6e49;
+}
+
+.upload-area.uploaded {
+  border-style: solid;
+}
+
+.upload-icon {
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+
+.upload-area p {
+  margin-bottom: 20px;
+  color: #666;
+}
+
+#fileInput {
+  display: none;
+}
+
+#browseBtn {
+  background: #4c956c;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+#browseBtn:hover {
+  background: #2c6e49;
+}
+
+.file-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #e8f5e9;
+  padding: 10px 15px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+
+#removeFile {
+  background: #e53935;
+  color: white;
+  border: none;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.predict-btn {
+  background: #2c6e49;
+  color: white;
+  border: none;
+  padding: 15px 40px;
+  font-size: 1.1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  transition: background 0.3s;
+}
+
+.predict-btn:hover {
+  background: #1d5334;
+}
+
+/* Flash Messages */
+.flash-messages {
+  margin-top: 20px;
+}
+
+.flash-error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 5px;
+  border-left: 4px solid #c62828;
+}
+
+/* Instructions */
+.instructions {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+}
+
+.instructions h2 {
+  color: #2c6e49;
+  margin-bottom: 15px;
+}
+
+.instructions ol,
+.instructions ul {
+  margin-left: 20px;
+  margin-bottom: 20px;
+}
+
+.instructions li {
+  margin-bottom: 10px;
+}
+
+/* Result Page */
+.result-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #4c956c;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.result-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.image-section {
+  padding: 20px;
+  text-align: center;
+  background: #f8f9fa;
+}
+
+.image-section img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.result-section {
+  padding: 30px;
+}
+
+.result-section h2 {
+  color: #2c6e49;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.disease-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  text-align: center;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 10px;
+}
+
+.info-item h3 {
+  color: #666;
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.info-item p {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.confidence {
+  color: #4c956c !important;
+  font-size: 1.5rem !important;
+}
+
+.type {
+  text-transform: capitalize;
+  padding: 5px 10px;
+  border-radius: 20px;
+  display: inline-block;
+}
+
+.type.fungal {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.type.bacterial {
+  background: #ffebee;
+  color: #d32f2f;
+}
+
+.type.viral {
+  background: #f1f8e9;
+  color: #689f38;
+}
+
+.type.pest {
+  background: #fff3e0;
+  color: #f57c00;
+}
+
+.type.healthy {
+  background: #e8f5e9;
+  color: #388e3c;
+}
+
+.treatment-section h3 {
+  color: #2c6e49;
+  margin: 20px 0 10px 0;
+}
+
+.treatment-section p {
+  margin-bottom: 15px;
+  line-height: 1.7;
+}
+
+.warning {
+  background: #fff8e1;
+  padding: 15px;
+  border-radius: 5px;
+  margin-top: 20px;
+  border-left: 4px solid #ffc107;
+}
+
+.warning p {
+  color: #e65100;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 10px;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .upload-section,
+  .instructions {
+    padding: 20px;
+  }
+
+  .disease-info {
+    grid-template-columns: 1fr;
+  }
+}

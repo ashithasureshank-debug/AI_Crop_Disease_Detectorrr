@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Disease Detection Result - AI Crop Disease Detector</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🌱 AI-Powered Crop Disease Detection</h1>
+        <p>Disease analysis results</p>
+      </header>
+
+      <main>
+        <div class="result-container">
+          <a href="{{ url_for('index') }}" class="back-btn">← Back to Upload</a>
+
+          <div class="result-card">
+            <div class="image-section">
+              <img
+                src="{{ url_for('static', filename=disease.image_path.split('static/')[1]) }}"
+                alt="Uploaded plant image"
+              />
+            </div>
+
+            <div class="result-section">
+              <h2>Detection Results</h2>
+
+              <div class="disease-info">
+                <div class="info-item">
+                  <h3>Disease Name</h3>
+                  <p>{{ disease.name }}</p>
+                </div>
+
+                <div class="info-item">
+                  <h3>Confidence</h3>
+                  <p class="confidence">{{ disease.confidence }}</p>
+                </div>
+
+                <div class="info-item">
+                  <h3>Type</h3>
+                  <p class="type {{ disease.type }}">
+                    {{ disease.type|title }}
+                  </p>
+                </div>
+              </div>
+
+              <div class="treatment-section">
+                <h3>Symptoms</h3>
+                <p>{{ disease.symptoms }}</p>
+
+                <h3>Cause</h3>
+                <p>{{ disease.causes }}</p>
+
+                <h3>Recommended Treatment</h3>
+                <p>{{ disease.treatment }}</p>
+              </div>
+
+              <div class="warning">
+                <p>
+                  ⚠️ This is an AI-based diagnosis. For critical decisions,
+                  consult with agricultural experts.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>AI Crop Disease Detector &copy; 2023 | Powered by Deep Learning</p>
+      </footer>
+    </div>
+  </body>
+</html>
